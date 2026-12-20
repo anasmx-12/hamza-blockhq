@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+  Block HQ v1.1
+  Fan platform + tour demand radar concept for D-Block Europe
+  Author: Hamza Cammah (github.com/anasmx-12)
+  Stack: vanilla HTML / CSS / JS, zero dependencies, hosted on GitHub Pages
+-->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -52,6 +58,22 @@ input,select{width:100%;background:var(--p2);border:1px solid var(--l);color:var
 .why li{list-style:none;padding:12px 0;border-bottom:1px solid var(--l);color:var(--m)}
 .why li b{color:var(--t)}
 .note{font-size:13px;color:var(--m);margin:6px 0 14px}
+/* ---- 3D layer (Hamza) ---- */
+.stage{perspective:1200px}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
+.tilt .pop{transform:translateZ(40px)}
+.phone{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -10px}}
+.drop{transform-style:preserve-3d;perspective:600px}
+.merch{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d}
+.merch img{max-height:130px;max-width:80%;object-fit:contain;animation:spin 8s linear infinite;filter:drop-shadow(0 14px 22px #7fd8ff55)}
+@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.ring{position:absolute;width:190px;height:190px;border:2px solid #7fd8ff55;border-radius:50%;transform:rotateX(72deg);animation:ring 5s linear infinite}
+@keyframes ring{to{transform:rotateX(72deg) rotateZ(360deg)}}
+.up{display:block;text-align:center;font-size:13px;color:var(--ice);margin-top:8px;cursor:pointer;padding:8px;border:1px dashed #7fd8ff55;border-radius:10px}
+.up input{display:none}
+.card.tilt:hover{border-color:#7fd8ff55;box-shadow:0 20px 50px #000a}
+.hero h1{text-shadow:0 1px 0 #ccc,0 2px 0 #bbb,0 3px 0 #999,0 4px 0 #777,0 10px 30px #7fd8ff44}
 </style>
 </head>
 <body>
@@ -70,11 +92,12 @@ input,select{width:100%;background:var(--p2);border:1px solid var(--l);color:var
 
 <section class="view on" id="fan">
 <div class="grid">
-<div class="phone">
+<div class="stage"><div class="phone tilt" id="ph">
 <div class="notch"></div>
 <div class="card">
 <div class="lbl">Next exclusive drop</div>
-<div class="drop"><div class="big">MERCH DROP 01</div></div>
+<div class="drop"><div class="ring"></div><div class="big pop" id="dropTxt">MERCH DROP 01</div><div class="merch" id="merch"></div></div>
+<label class="up">Preview your own merch here: tap to upload a photo<input type="file" id="mf" accept="image/*"></label>
 <div class="cd" id="cd"></div>
 <div class="lbl">Stock: <b id="stk">500</b> pieces · Block Pass members get 1 hour early access</div>
 </div>
@@ -101,13 +124,13 @@ input,select{width:100%;background:var(--p2);border:1px solid var(--l);color:var
 <div class="tier"><span>Kitchen</span><span class="lbl">Presale codes · 500 pts</span></div>
 <div class="tier"><span>Inner Circle</span><span class="lbl">Meet &amp; greet draw · 2000 pts</span></div>
 </div>
-</div>
-<div>
+</div></div>
+<div class="stage">
 <h2 style="font-size:40px">The fan side</h2>
 <p class="note">Try it: join with your name and city, then invite friends. Every action feeds the dashboard live.</p>
-<div class="card"><b>Direct line to every fan</b><p class="lbl">No algorithm in between. When a drop or show goes live, every member gets it first.</p></div>
-<div class="card"><b>Fans recruit fans</b><p class="lbl">Invite points turn the fanbase into a promo team. Top recruiters unlock presales and meet &amp; greet draws.</p></div>
-<div class="card"><b>Drops that sell out</b><p class="lbl">Countdown, limited stock and early access for members create urgency on every release.</p></div>
+<div class="card tilt"><b>Direct line to every fan</b><p class="lbl">No algorithm in between. When a drop or show goes live, every member gets it first.</p></div>
+<div class="card tilt"><b>Fans recruit fans</b><p class="lbl">Invite points turn the fanbase into a promo team. Top recruiters unlock presales and meet &amp; greet draws.</p></div>
+<div class="card tilt"><b>Drops that sell out</b><p class="lbl">Countdown, limited stock and early access for members create urgency on every release.</p></div>
 </div>
 </div>
 </section>
@@ -115,9 +138,9 @@ input,select{width:100%;background:var(--p2);border:1px solid var(--l);color:var
 <section class="view" id="dash">
 <p class="note">Demo data, simulated live. In production this connects to real sign-ups, Shopify and ticketing.</p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
-<div class="card"><div class="lbl">Block Pass members</div><div class="big" style="font-size:44px" id="kMem">0</div><div class="lbl" style="color:var(--ice)" id="kMemD">+0 today</div></div>
-<div class="card"><div class="lbl">Drop 01 pre-orders</div><div class="big" style="font-size:44px" id="kPre">0</div><div class="lbl" id="kRev">£0 projected</div></div>
-<div class="card"><div class="lbl">Countries reached</div><div class="big" style="font-size:44px" id="kCty">0</div><div class="lbl">from invites alone</div></div>
+<div class="card tilt"><div class="lbl">Block Pass members</div><div class="big" style="font-size:44px" id="kMem">0</div><div class="lbl" style="color:var(--ice)" id="kMemD">+0 today</div></div>
+<div class="card tilt"><div class="lbl">Drop 01 pre-orders</div><div class="big" style="font-size:44px" id="kPre">0</div><div class="lbl" id="kRev">£0 projected</div></div>
+<div class="card tilt"><div class="lbl">Countries reached</div><div class="big" style="font-size:44px" id="kCty">0</div><div class="lbl">from invites alone</div></div>
 </div>
 <div class="card" style="margin-top:6px">
 <h2 style="font-size:30px">Tour Demand Radar</h2>
@@ -166,6 +189,13 @@ me={n:esc(n),pts:100};$("pName").innerHTML=me.n.toUpperCase();$("pNum").textCont
 $("joinCard").style.display="none";$("passCard").style.display="block";L.push(["@"+n.toLowerCase().replace(/\s+/g,""),100]);dash();toast("Welcome to the Block 🔒")};
 $("invBtn").onclick=()=>{me.pts+=50;$("pts").textContent=me.pts;$("ptsBar").style.width=Math.min(100,me.pts/5)+"%";const l=L.find(x=>x[0]==="@"+me.n.toLowerCase().replace(/\s+/g,""));if(l)l[1]=me.pts;mem++;today++;C[Math.random()*C.length|0][2]++;dash();toast(me.pts>=500?"Kitchen tier unlocked — presale access":"+50 pts · friend joined")};
 setInterval(()=>{const c=C[Math.random()*C.length|0];const n=1+(Math.random()*4|0);c[2]+=n;mem+=n;today+=n;if(Math.random()<.5)pre+=1+(Math.random()*3|0);dash()},1800);
+// 3D tilt: follows the pointer, resets on leave
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+document.querySelectorAll(".tilt").forEach(el=>{if(still)return;
+el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`});
+el.addEventListener("pointerleave",()=>el.style.transform="")});
+// Merch preview: artist drops in their own product photo, it spins in 3D on the drop card
+$("mf").onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$("merch").innerHTML="";const i=new Image();i.src=u;i.alt="Merch preview";$("merch").appendChild(i);$("dropTxt").style.opacity=".15";toast("Merch loaded · drop is live in 3D")};
 setInterval(tick,1000);tick();dash();
 }
 </script>
