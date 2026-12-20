@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block HQ — Fan Platform Concept for D-Block Europe</title>
+<meta name="author" content="Hamza Cammah">
+<meta name="description" content="Block HQ: a fan platform and tour demand radar concept designed and developed by Hamza Cammah for D-Block Europe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050608;--p:#0e1117;--p2:#151a23;--l:#232a36;--t:#f2f4f8;--m:#8a93a6;--ice:#7fd8ff;--red:#ff2d55;--gold:#ffc94d}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:16px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--t);overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.05}
+a{color:var(--ice)}
+.wrap{max-width:1200px;margin:auto;padding:0 18px}
+.hero{padding:48px 0 28px;background:radial-gradient(ellipse at 70% 0%,#123047 0%,transparent 60%),radial-gradient(ellipse at 10% 100%,#3a0a17 0%,transparent 55%)}
+.hero h1{font-size:clamp(44px,8vw,88px)}
+.hero h1 span{color:var(--ice)}
+.hero p{color:var(--m);max-width:640px;margin-top:10px;font-size:17px}
+.tabs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}
+.tabs button{background:var(--p2);color:var(--t);border:1px solid var(--l);padding:12px 18px;border-radius:999px;font:600 15px Inter;cursor:pointer;min-height:44px}
+.tabs button.on{background:var(--t);color:#000}
+.view{display:none;padding:26px 0 50px}.view.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.phone{background:#000;border:10px solid #1b1f27;border-radius:44px;padding:16px 14px 20px;box-shadow:0 30px 80px #7fd8ff22;max-width:380px;margin:auto;width:100%}
+.notch{width:110px;height:22px;background:#1b1f27;border-radius:0 0 14px 14px;margin:-16px auto 12px}
+.card{background:var(--p);border:1px solid var(--l);border-radius:18px;padding:16px;margin-bottom:12px}
+.lbl{font-size:13px;color:var(--m)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0;text-align:center}
+.cd div{background:var(--p2);border-radius:12px;padding:8px 0}
+.cd b{font:400 30px Anton;display:block}
+.cd span{font-size:11px;color:var(--m)}
+.drop{height:150px;border-radius:14px;background:linear-gradient(135deg,#0b2233,#1a0710);display:grid;place-items:center;position:relative;overflow:hidden}
+.drop .big{font-size:40px;color:var(--ice);text-shadow:0 0 30px #7fd8ff88}
+.drop::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#ffffff18 50%,transparent 60%);animation:sh 3s infinite}
+@keyframes sh{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+input,select{width:100%;background:var(--p2);border:1px solid var(--l);color:var(--t);padding:12px;border-radius:12px;font-size:16px;margin-top:8px}
+.btn{width:100%;margin-top:10px;background:var(--ice);color:#001018;border:0;border-radius:12px;padding:14px;font:800 15px Inter;cursor:pointer;min-height:44px}
+.btn.red{background:var(--red);color:#fff}
+.tier{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--l)}
+.tier:last-child{border:0}
+.badge{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#7fd8ff22;color:var(--ice)}
+.bar{height:8px;background:var(--p2);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ice),var(--red));border-radius:9px;transition:width .6s}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--t);color:#000;padding:12px 18px;border-radius:12px;font-weight:700;transition:transform .35s;z-index:9}
+.toast.on{transform:translateX(-50%)}
+.why h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+.why li{list-style:none;padding:12px 0;border-bottom:1px solid var(--l);color:var(--m)}
+.why li b{color:var(--t)}
+.note{font-size:13px;color:var(--m);margin:6px 0 14px}
+</style>
+</head>
+<body>
+
+<section class="hero"><div class="wrap">
+<h1>BLOCK <span>HQ</span></h1>
+<p>A fan platform + tour demand radar, designed for D-Block Europe. Own the fanbase directly, know exactly where demand is, and turn every drop into a sold-out moment.</p>
+<div class="tabs" id="tabs">
+<button class="on" data-v="fan">Fan app</button>
+<button data-v="dash">Artist dashboard</button>
+<button data-v="why">Why it matters</button>
+</div>
+</div></section>
+
+<main class="wrap">
+
+<section class="view on" id="fan">
+<div class="grid">
+<div class="phone">
+<div class="notch"></div>
+<div class="card">
+<div class="lbl">Next exclusive drop</div>
+<div class="drop"><div class="big">MERCH DROP 01</div></div>
+<div class="cd" id="cd"></div>
+<div class="lbl">Stock: <b id="stk">500</b> pieces · Block Pass members get 1 hour early access</div>
+</div>
+<div class="card" id="joinCard">
+<b>Get your Block Pass</b>
+<p class="lbl">Early access to drops, presale codes and secret shows in your city.</p>
+<input id="nm" placeholder="Your name" autocomplete="off">
+<select id="ct"></select>
+<button class="btn" id="joinBtn">Join the Block</button>
+</div>
+<div class="card" id="passCard" style="display:none">
+<div class="lbl">Your Block Pass</div>
+<div class="big" style="font-size:30px;margin:6px 0" id="pName"></div>
+<div class="lbl">Member #<b id="pNum"></b> · <span id="pCity"></span></div>
+<div class="tier"><span>Presale code</span><span class="badge" id="pCode"></span></div>
+<div class="tier"><span>Invite link</span><span class="badge">+50 pts per friend</span></div>
+<button class="btn red" id="invBtn">Invite a friend</button>
+<div class="lbl" style="margin-top:10px">Points: <b id="pts">100</b> → next tier at 500</div>
+<div class="bar"><i id="ptsBar" style="width:20%"></i></div>
+</div>
+<div class="card">
+<b>Tiers</b>
+<div class="tier"><span>Block</span><span class="lbl">Early drop access</span></div>
+<div class="tier"><span>Kitchen</span><span class="lbl">Presale codes · 500 pts</span></div>
+<div class="tier"><span>Inner Circle</span><span class="lbl">Meet &amp; greet draw · 2000 pts</span></div>
+</div>
+</div>
+<div>
+<h2 style="font-size:40px">The fan side</h2>
+<p class="note">Try it: join with your name and city, then invite friends. Every action feeds the dashboard live.</p>
+<div class="card"><b>Direct line to every fan</b><p class="lbl">No algorithm in between. When a drop or show goes live, every member gets it first.</p></div>
+<div class="card"><b>Fans recruit fans</b><p class="lbl">Invite points turn the fanbase into a promo team. Top recruiters unlock presales and meet &amp; greet draws.</p></div>
+<div class="card"><b>Drops that sell out</b><p class="lbl">Countdown, limited stock and early access for members create urgency on every release.</p></div>
+</div>
+</div>
+</section>
+
+<section class="view" id="dash">
+<p class="note">Demo data, simulated live. In production this connects to real sign-ups, Shopify and ticketing.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+<div class="card"><div class="lbl">Block Pass members</div><div class="big" style="font-size:44px" id="kMem">0</div><div class="lbl" style="color:var(--ice)" id="kMemD">+0 today</div></div>
+<div class="card"><div class="lbl">Drop 01 pre-orders</div><div class="big" style="font-size:44px" id="kPre">0</div><div class="lbl" id="kRev">£0 projected</div></div>
+<div class="card"><div class="lbl">Countries reached</div><div class="big" style="font-size:44px" id="kCty">0</div><div class="lbl">from invites alone</div></div>
+</div>
+<div class="card" style="margin-top:6px">
+<h2 style="font-size:30px">Tour Demand Radar</h2>
+<p class="lbl" style="margin-bottom:10px">Cities ranked by fan demand. Red = no show booked yet → money on the table.</p>
+<div id="radar"></div>
+</div>
+<div class="card">
+<b>Top recruiters</b>
+<div id="lead"></div>
+</div>
+</section>
+
+<section class="view why" id="why">
+<h2>Why D-Block Europe needs this</h2>
+<ul>
+<li><b>Own the audience.</b> Instagram and TikTok decide who sees a post. A Block Pass list reaches every fan, every time.</li>
+<li><b>Tour where the money is.</b> The radar shows which cities are demanding a show before a single ticket goes on sale, so new dates sell out.</li>
+<li><b>Every drop becomes an event.</b> Countdown, early access and limited stock drive faster sell-outs on merch.</li>
+<li><b>Fans do the promo.</b> Invite points turn millions of listeners into a street team.</li>
+<li><b>Built to scale.</b> Real logins, payments, Shopify merch and ticket presale codes can be plugged in.</li>
+</ul>
+<p class="note" style="margin-top:18px">Concept, design and development by Hamza Cammah.</p>
+</section>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const C=[["London","UK",9120,1],["Birmingham","UK",4210,1],["Manchester","UK",3980,1],["Dublin","IE",2650,1],["Paris","FR",2410,1],["Amsterdam","NL",2280,0],["Stockholm","SE",1930,0],["Oslo","NO",1210,0],["Lagos","NG",1870,0],["Toronto","CA",1640,0],["Dubai","AE",1520,0],["Berlin","DE",1480,1],["Copenhagen","DK",1190,1],["Glasgow","UK",1340,0],["Bristol","UK",1110,0],["Brussels","BE",980,0]];
+const L=[["@kitchenking_ldn",1840],["@ufo_lewis",1520],["@ferrari.sx",1290],["@overseas_amz",1060],["@lambo_leo",940]];
+let mem=C.reduce((s,c)=>s+c[2],0),today=312,pre=1840,me=null;
+$("ct").innerHTML=C.map(c=>`<option>${c[0]}</option>`).join("");
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabs button,.view").forEach(x=>x.classList.remove("on"));b.classList.add("on");$(b.dataset.v).classList.add("on")});
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");setTimeout(()=>$("toast").classList.remove("on"),2200)}
+const end=Date.now()+((2*24+7)*3600+14*60)*1000;
+function tick(){let s=Math.max(0,(end-Date.now())/1000|0);const u=[[s/86400|0,"days"],[s%86400/3600|0,"hrs"],[s%3600/60|0,"min"],[s%60,"sec"]];$("cd").innerHTML=u.map(x=>`<div><b>${String(x[0]).padStart(2,"0")}</b><span>${x[1]}</span></div>`).join("")}
+function dash(){const max=Math.max(...C.map(c=>c[2]));const s=[...C].sort((a,b)=>b[2]-a[2]);
+$("radar").innerHTML=s.map(c=>`<div style="padding:7px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span><b>${c[0]}</b> <span class="lbl">${c[1]}</span></span><span class="lbl">${c[2].toLocaleString("en-GB")} fans ${c[3]?'<span class="badge">show booked</span>':'<span class="badge" style="background:#ff2d5522;color:var(--red)">no show yet</span>'}</span></div><div class="bar"><i style="width:${c[2]/max*100}%;${c[3]?'':'background:var(--red)'}"></i></div></div>`).join("");
+$("lead").innerHTML=L.sort((a,b)=>b[1]-a[1]).map((l,i)=>`<div class="tier"><span>${i+1}. ${l[0]}</span><span class="badge">${l[1].toLocaleString("en-GB")} pts</span></div>`).join("");
+$("kMem").textContent=mem.toLocaleString("en-GB");$("kMemD").textContent="+"+today+" today";$("kPre").textContent=pre.toLocaleString("en-GB");$("kRev").textContent="£"+(pre*45).toLocaleString("en-GB")+" projected";$("kCty").textContent=new Set(C.map(c=>c[1])).size;$("stk").textContent=Math.max(0,500-Math.floor(pre/10)+184)}
+function esc(t){return t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("joinBtn").onclick=()=>{const n=$("nm").value.trim();if(!n){$("nm").focus();return}const c=C.find(x=>x[0]===$("ct").value);c[2]++;mem++;today++;
+me={n:esc(n),pts:100};$("pName").innerHTML=me.n.toUpperCase();$("pNum").textContent=mem.toLocaleString("en-GB");$("pCity").textContent=c[0];$("pCode").textContent="DBE-"+Math.random().toString(36).slice(2,7).toUpperCase();
+$("joinCard").style.display="none";$("passCard").style.display="block";L.push(["@"+n.toLowerCase().replace(/\s+/g,""),100]);dash();toast("Welcome to the Block 🔒")};
+$("invBtn").onclick=()=>{me.pts+=50;$("pts").textContent=me.pts;$("ptsBar").style.width=Math.min(100,me.pts/5)+"%";const l=L.find(x=>x[0]==="@"+me.n.toLowerCase().replace(/\s+/g,""));if(l)l[1]=me.pts;mem++;today++;C[Math.random()*C.length|0][2]++;dash();toast(me.pts>=500?"Kitchen tier unlocked — presale access":"+50 pts · friend joined")};
+setInterval(()=>{const c=C[Math.random()*C.length|0];const n=1+(Math.random()*4|0);c[2]+=n;mem+=n;today+=n;if(Math.random()<.5)pre+=1+(Math.random()*3|0);dash()},1800);
+setInterval(tick,1000);tick();dash();
+}
+</script>
+</body>
+</html>
